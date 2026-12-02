@@ -32,11 +32,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const registrationsBody = document.getElementById("my-registrations-body");
 
     activityForms.forEach(function (activityForm) {
+
         activityForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
             const button = activityForm.querySelector("button[type='submit']");
             const messageBox = activityForm.querySelector(".registration-message");
+
             const formData = new FormData(activityForm);
 
             button.disabled = true;
@@ -59,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     messageBox.textContent = data.message || "";
 
-                    if (data.success) {
+                    if (result.ok && data.success) {
                         messageBox.style.color = "#198754";
                         button.textContent = "Registered";
 
@@ -78,9 +80,9 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data.activity.date,
                                 data.activity.venue,
                                 data.activity.status
-                            ].forEach(function (text) {
+                            ].forEach(function (value) {
                                 const cell = document.createElement("td");
-                                cell.textContent = text;
+                                cell.textContent = value;
                                 row.appendChild(cell);
                             });
 
@@ -103,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     button.disabled = false;
                 });
         });
+
     });
 
 });
