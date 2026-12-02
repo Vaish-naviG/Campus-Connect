@@ -510,9 +510,14 @@ def dashboard(request):
 @login_required
 def profile(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
-    default_image_url = '/media/profile_images/default.png'
 
-    if user_profile.image and user_profile.image.storage.exists(user_profile.image.name):
+    default_image_name = 'media/profile_images/default_qewkcj'
+    default_image_url = user_profile.image.storage.url(default_image_name)
+
+    if (
+        user_profile.image
+        and user_profile.image.storage.exists(user_profile.image.name)
+    ):
         profile_image_url = user_profile.image.url
     else:
         profile_image_url = default_image_url
@@ -529,18 +534,21 @@ def profile(request):
         },
     )
 
-
 # UPLOAD OR UPDATE PROFILE IMAGE
 @login_required
 @require_POST
 def upload_profile_image(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
+
     old_image_name = user_profile.image.name if user_profile.image else None
+    default_image_name = 'media/profile_images/default_qewkcj'
 
     form = ProfileImageForm(request.POST, request.FILES, instance=user_profile)
+
     if form.is_valid():
-        if old_image_name and old_image_name != 'profile_images/default.png':
+        if old_image_name and old_image_name != default_image_name:
             user_profile.image.storage.delete(old_image_name)
+
         form.save()
         messages.success(request, 'Profile image updated successfully!')
     else:
@@ -550,21 +558,22 @@ def upload_profile_image(request):
 
     return redirect('profile')
 
-
 # DELETE PROFILE IMAGE
 @login_required
 @require_POST
 def delete_profile_image(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
 
-    if user_profile.image and user_profile.image.name != 'profile_images/default.png':
-        user_profile.image.delete(save=False)
+    default_image_name = 'media/profile_images/default_qewkcj'
 
-    user_profile.image = 'profile_images/default.png'
+    if user_profile.image and user_profile.image.name != default_image_name:
+        user_profile.image.storage.delete(user_profile.image.name)
+
+    user_profile.image = default_image_name
     user_profile.save()
+
     messages.success(request, 'Profile image deleted successfully!')
     return redirect('profile')
-
 
 # ADMIN - VIEW ALL ACTIVITY REGISTRATIONS
 @login_required
