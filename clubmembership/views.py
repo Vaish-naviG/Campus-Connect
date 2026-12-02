@@ -67,27 +67,29 @@ def membership(request):
 
             if existing:
                 if existing.status == 'Approved':
-                    messages.info(
-                        request,
-                        'You are already a registered member of this club.'
-                )
+                    messages.info(request, 'You are already a registered member of this club.')
                 elif existing.status == 'Pending':
-                    messages.info(
-                    request,
-                    'Your membership request is already pending.'
-                )
+                    messages.info(request, 'Your membership request is already pending.')
                 else:
+                    # Rejected earlier, so allow re-applying
                     existing.reason = reason
                     existing.agreed_to_rules = True
                     existing.status = 'Pending'
                     existing.joined_at = timezone.now()
                     existing.save()
-                    messages.success(
-                        request,
-                        'Your new membership request has been submitted successfully!'
-         )
+                    messages.success(request, 'Your new membership request has been submitted successfully!')
+            else:
+                # First-time request (this part was missing)
+                Membership.objects.create(
+                    student=request.user,
+                    club=club,
+                    reason=reason,
+                    agreed_to_rules=True,
+                    status='Pending',
+                )
+                messages.success(request, 'Your membership request has been submitted successfully!')
 
-       
+            return redirect('membership')   # this line was missing too
     else:
         form = MembershipForm(initial=initial_data)
 
@@ -103,7 +105,6 @@ def membership(request):
         'is_admin': admin_user,
     }
     return render(request, 'clubmembership/membership.html', context)
-
 
 # DISPLAY ALL CLUBS AND ACTIVITIES
 @login_required
