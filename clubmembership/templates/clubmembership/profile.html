@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="My Profile" %}
+
+    <main>
+        <section class="form-section">
+            {% include 'clubmembership/_messages.html' %}
+
+            <h2>{{ request.user.username }}</h2>
+
+            <img src="{{ profile_image_url }}" alt="Profile Image" width="180" height="180"
+                 style="object-fit: cover; border-radius: 50%; display: block; margin-bottom: 20px;"
+                 onerror="this.onerror=null; this.src='{{ default_image_url }}';">
+
+            <h3>Upload or Update Profile Image</h3>
+
+            <form method="POST" action="{% url 'upload_profile_image' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="{{ form.image.id_for_label }}">Select Image (JPG, PNG, GIF, WEBP, max 5 MB):</label>
+                {{ form.image }}
+                <button type="submit">Upload Image</button>
+            </form>
+
+            <form method="POST" action="{% url 'delete_profile_image' %}" style="margin-top: 12px;">
+                {% csrf_token %}
+                <button type="submit" class="danger-button">Delete Profile Image</button>
+            </form>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

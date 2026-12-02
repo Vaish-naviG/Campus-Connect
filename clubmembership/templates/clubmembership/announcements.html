@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Announcements" %}
+
+    <main>
+        {% include 'clubmembership/_messages.html' %}
+
+        {% if is_admin %}
+            <section class="form-section">
+                <h2>Post an Announcement</h2>
+
+                <form method="POST" action="{% url 'announcements' %}">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    <button type="submit">Post Announcement</button>
+                </form>
+            </section>
+        {% endif %}
+
+        <section>
+            <h2>Latest Announcements</h2>
+
+            {% for announcement in announcements %}
+                <div class="form-section">
+                    <h3>{{ announcement.title }}</h3>
+                    <p><strong>Club:</strong> {{ announcement.club.name }}</p>
+                    <p>{{ announcement.message }}</p>
+                    <p><strong>Posted by:</strong> {{ announcement.posted_by.username }}</p>
+                    <p><strong>Date:</strong> {{ announcement.created_at|date:"d-m-Y H:i" }}</p>
+                </div>
+            {% empty %}
+                <p>No announcements available at the moment.</p>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

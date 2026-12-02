@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Membership</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Membership" %}
+
+    <main>
+        {% include 'clubmembership/_messages.html' %}
+
+        <!-- STUDENT MEMBERSHIP SECTION -->
+        {% if not is_admin %}
+            <section class="form-section">
+                <h2>Request Club Membership</h2>
+                <p>
+                    Complete the form below to request membership in a campus club.
+                    Your request will be sent to the Admin for approval.
+                </p>
+
+                <form method="POST" action="{% url 'membership' %}" id="membershipForm">
+                    {% csrf_token %}
+
+                    <label for="student_name">Student Name:</label>
+                    <input type="text" id="student_name"
+                           value="{{ request.user.get_full_name|default:request.user.username }}" readonly>
+
+                    <label for="student_email">Email Address:</label>
+                    <input type="email" id="student_email" value="{{ request.user.email }}" readonly>
+
+                    <label for="{{ form.club.id_for_label }}">Select Club:</label>
+                    {{ form.club }}
+                    {% for error in form.club.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                    <label for="{{ form.reason.id_for_label }}">Why do you want to join?</label>
+                    {{ form.reason }}
+                    {% for error in form.reason.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                    <label class="checkbox" for="{{ form.agreed_to_rules.id_for_label }}">
+                        {{ form.agreed_to_rules }}
+                        I agree to follow the club rules and guidelines.
+                    </label>
+                    {% for error in form.agreed_to_rules.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                    <button type="submit" class="club-button">Submit Membership Request</button>
+                </form>
+            </section>
+
+            <!-- MY MEMBERSHIP REQUESTS -->
+            <section>
+                <h2>My Membership Requests</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Club</th>
+                            <th>Reason</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for membership in memberships %}
+                            <tr>
+                                <td>{{ membership.club.name }}</td>
+                                <td>{{ membership.reason|default:"Not provided" }}</td>
+                                <td>{{ membership.joined_at|date:"d-m-Y H:i" }}</td>
+                                <td>{{ membership.status }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">You have not requested membership in any club yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}
+
+        <!-- ADMIN MEMBERSHIP MANAGEMENT -->
+        {% if is_admin %}
+            <section>
+                <h2>Manage Membership Requests</h2>
+                <p>Review student requests and approve or reject them.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Club</th>
+                            <th>Reason for Joining</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for membership in memberships %}
+                            <tr>
+                                <td>{{ membership.student.username }}</td>
+                                <td>{{ membership.club.name }}</td>
+                                <td>{{ membership.reason|default:"Not provided" }}</td>
+                                <td>{{ membership.joined_at|date:"d-m-Y H:i" }}</td>
+                                <td>{{ membership.status }}</td>
+                                <td>
+                                    {% if membership.status == 'Pending' %}
+                                        <form method="POST"
+                                              action="{% url 'update_membership_status' membership.id %}"
+                                              class="membership-action-form">
+                                            {% csrf_token %}
+                                            <button type="submit" name="status" value="Approved" class="approve-btn">
+                                                Approve
+                                            </button>
+                                            <button type="submit" name="status" value="Rejected" class="reject-btn">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        No action required.
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6">No membership requests found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

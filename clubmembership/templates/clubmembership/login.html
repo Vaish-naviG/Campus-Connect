@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Membership & Activity System" %}
+
+    <main>
+        <section class="form-section">
+            <h2>Login</h2>
+
+            {% include 'clubmembership/_messages.html' %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                <label for="id_username">Username:</label>
+                <input type="text" name="username" id="id_username" required>
+
+                <label for="id_password">Password:</label>
+                <input type="password" name="password" id="id_password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>
+                Don't have an account?
+                <a href="{% url 'signup' %}">Sign Up here</a>
+            </p>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

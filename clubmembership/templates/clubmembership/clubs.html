@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubs &amp; Activities</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Clubs & Activities" %}
+
+    <main>
+        {% include 'clubmembership/_messages.html' %}
+
+        <!-- Available Clubs Table -->
+        <section>
+            <h2>Available Clubs</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Club Name</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for club in clubs %}
+                        <tr>
+                            <td>{{ club.name }}</td>
+                            <td>{{ club.category }}</td>
+                            <td>{{ club.description }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3">No clubs available.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Club Cards -->
+        <section class="club-section">
+            <h2>Our Clubs</h2>
+
+            {% if is_admin %}
+                <p>
+                    <a href="{% url 'add_club' %}" class="link-button">Add New Club</a>
+                </p>
+            {% endif %}
+
+            <section class="club-grid">
+                {% for club in clubs %}
+                    <article class="club-card">
+                        <div class="card-media">
+                            {% if club.image %}
+                                <img src="{% static club.image %}" alt="{{ club.name }}">
+                            {% else %}
+                                <img src="{% static 'images/club.png' %}" alt="{{ club.name }}">
+                            {% endif %}
+                            <span class="badge">{{ club.category }}</span>
+                        </div>
+
+                        <h3>{{ club.name }}</h3>
+                        <p>{{ club.description }}</p>
+
+                        <div class="card-actions">
+                            {% if not is_admin %}
+                                <form method="POST" action="{% url 'join_club' club.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="club-button">Request to Join</button>
+                                </form>
+                            {% else %}
+                                <a href="{% url 'edit_club' club.id %}" class="club-button">Edit</a>
+                                <a href="{% url 'delete_club' club.id %}" class="club-button">Delete</a>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% empty %}
+                    <p>No clubs are currently available.</p>
+                {% endfor %}
+            </section>
+        </section>
+
+        <!-- Upcoming Activities Table -->
+        <section>
+            <h2>Upcoming Activities</h2>
+
+            {% if is_admin %}
+                <p>
+                    <a href="{% url 'add_activity' %}" class="link-button">Add New Activity</a>
+                </p>
+            {% endif %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity Name</th>
+                        <th>Description</th>
+                        <th>Club</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Capacity</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for activity in activities %}
+                        <tr>
+                            <td>{{ activity.title }}</td>
+                            <td>{{ activity.description }}</td>
+                            <td>{{ activity.club.name }}</td>
+                            <td>{{ activity.date|date:"d-m-Y H:i" }}</td>
+                            <td>{{ activity.venue }}</td>
+                            <td>{{ activity.capacity }}</td>
+                            <td>
+                                {% if is_admin %}
+                                    <a href="{% url 'edit_activity' activity.id %}">Edit</a> |
+                                    <a href="{% url 'delete_activity' activity.id %}">Delete</a>
+                                {% elif activity.id in registered_activity_ids %}
+                                    <span>Registered</span>
+                                {% elif activity.club_id in approved_club_ids %}
+                                    <form method="POST" action="{% url 'register_activity' activity.id %}" class="activity-register-form">
+                                        {% csrf_token %}
+                                        <button type="submit">Register</button>
+                                        <p class="registration-message"></p>
+                                    </form>
+                                {% else %}
+                                    <span>Approved membership required</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">No upcoming activities.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- My Registered Activities -->
+        {% if user.is_authenticated and not is_admin %}
+            <section id="my-registrations">
+                <h2>My Registered Activities</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Club</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="my-registrations-body">
+                        {% for registration in registered_activities %}
+                            <tr>
+                                <td>{{ registration.activity.title }}</td>
+                                <td>{{ registration.activity.club.name }}</td>
+                                <td>{{ registration.activity.date|date:"d-m-Y H:i" }}</td>
+                                <td>{{ registration.activity.venue }}</td>
+                                <td>{{ registration.status }}</td>
+                                <td>
+                                    <form method="POST" action="{% url 'cancel_activity' registration.activity_id %}">
+                                        {% csrf_token %}
+                                        <button type="submit">Cancel</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr class="empty-registrations-row">
+                                <td colspan="6">You have not registered for any activities yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}
+
+        <!-- Aside Section -->
+        <aside>
+            <div>
+                <h3>Want to participate?</h3>
+                <p>Register as a member and start participating in club activities.</p>
+            </div>
+            <a href="{% url 'membership' %}" class="link-button">Join a Club</a>
+        </aside>
+    </main>
+
+    <footer></footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+<!-- ..\djangoproject\Scripts\Activate.ps1 -->

@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Activity</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Delete Activity" %}
+
+    <main>
+        <section class="form-section">
+            <h2>Confirm Deletion</h2>
+
+            <p>
+                Are you sure you want to delete activity
+                <strong>{{ activity.title }}</strong> ({{ activity.club.name }})?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="hero-actions">
+                    <button type="submit" class="danger-button">Yes, Delete</button>
+                    <a href="{% url 'clubs' %}" class="link-button secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer></footer>
+</body>
+
+</html>

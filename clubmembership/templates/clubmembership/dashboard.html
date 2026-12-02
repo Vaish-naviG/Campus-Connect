@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Dashboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .dashboard-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 18px;
+            background-color: #ffffff;
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 32px rgba(11, 31, 75, 0.08);
+        }
+
+        .info-section {
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            background-color: var(--paper);
+            border: 1px solid var(--line);
+        }
+
+        .info-section h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+
+        .info-section p {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Campus Connect" %}
+
+    <main class="dashboard-container">
+        <h2>Welcome, {{ username }}!</h2>
+
+        {% include 'clubmembership/_messages.html' %}
+
+        <div class="info-section">
+            <h2>Session Information</h2>
+            <p>
+                You have visited this dashboard
+                <strong>{{ visits }}</strong>
+                times during this session.
+            </p>
+        </div>
+
+        <div class="info-section">
+            <h2>Cookie Information</h2>
+            {% if previous_visit %}
+                <p>
+                    Your previous visit was:
+                    <strong>{{ previous_visit }}</strong>
+                </p>
+            {% else %}
+                <p>This is your first dashboard visit.</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

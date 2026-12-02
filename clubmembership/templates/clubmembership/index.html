@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Membership &amp; Activity System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Membership & Activity System" %}
+
+    <main>
+        {% include 'clubmembership/_messages.html' %}
+
+        <section class="hero">
+            <figure>
+                <img src="{% static 'images/club.png' %}" alt="Students participating in college club activities">
+                <figcaption>Explore, Participate and Connect</figcaption>
+            </figure>
+
+            <article>
+                <h2>Welcome to the Club System</h2>
+
+                <p>
+                    The Club Membership &amp; Activity System helps students
+                    discover college clubs, become members and participate
+                    in different club activities.
+                </p>
+
+                <h3>Benefits</h3>
+
+                <ul>
+                    <li>Explore different clubs</li>
+                    <li>Join clubs easily</li>
+                    <li>Participate in activities</li>
+                    <li>Develop new skills</li>
+                </ul>
+
+                <div class="hero-actions">
+                    <a href="{% url 'clubs' %}" class="link-button">Explore Clubs</a>
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'signup' %}" class="link-button secondary">Create Account</a>
+                    {% endif %}
+                </div>
+            </article>
+        </section>
+
+        <aside>
+            <div>
+                <h3>Interested in joining?</h3>
+                <p>Explore our clubs and find an activity that interests you.</p>
+            </div>
+            <a href="{% url 'clubs' %}" class="link-button">Explore Clubs</a>
+        </aside>
+    </main>
+
+    <footer></footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>

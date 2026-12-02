@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Activity Registrations</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="All Activity Registrations" %}
+
+    <main>
+        <section>
+            <h2>Student Registrations</h2>
+
+            <form method="GET" style="max-width: 340px; margin-bottom: 24px;">
+                <label for="club">Filter by Club:</label>
+                <select name="club" id="club" onchange="this.form.submit()">
+                    <option value="">All Clubs</option>
+                    {% for club in clubs %}
+                        <option value="{{ club.id }}"
+                            {% if selected_club == club.id|stringformat:"s" %}selected{% endif %}>
+                            {{ club.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Activity</th>
+                        <th>Club</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registration in registrations %}
+                        <tr>
+                            <td>{{ registration.student.username }}</td>
+                            <td>{{ registration.activity.title }}</td>
+                            <td>{{ registration.activity.club.name }}</td>
+                            <td>{{ registration.registered_at|date:"d-m-Y H:i" }}</td>
+                            <td>{{ registration.status }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5">No activity registrations found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

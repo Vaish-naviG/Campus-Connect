@@ -1,0 +1,387 @@
+/* Club Membership & Activity System - modern blue theme
+   Font: Plus Jakarta Sans */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+:root {
+    --ink: #0b1f4b;
+    --deep: #1e3a8a;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --sky: #e6efff;
+    --paper: #f3f7ff;
+    --line: #dbe4f5;
+    --muted: #53647f;
+    --sun: #ffc247;
+    --danger: #c8433a;
+    --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.65;
+    background:
+        radial-gradient(900px 500px at 90% -8%, #d6e6ff, transparent 60%),
+        radial-gradient(700px 420px at -5% 8%, #e4edff, transparent 60%),
+        var(--paper);
+}
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* ---------- FLOATING HEADER ---------- */
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    width: min(1180px, 94%);
+    margin: 14px auto 0;
+    padding: 10px 14px 10px 20px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(11, 31, 75, 0.09);
+}
+
+header h1 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; }
+header h1::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    margin-right: 11px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb 55%, #1e3a8a);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+}
+
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 12px;
+}
+nav a:hover { background: var(--sky); color: var(--blue-dark); }
+
+nav span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--sky);
+    color: var(--blue-dark);
+}
+nav span:first-of-type { background: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; }
+
+nav form { flex-direction: row; margin-left: 6px; }
+nav form button {
+    margin: 0;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    background: var(--ink);
+    box-shadow: none;
+}
+nav form button:hover { background: #1b3270; box-shadow: none; }
+
+/* ---------- LAYOUT ---------- */
+main { width: min(1180px, 94%); margin: 36px auto 40px; }
+section { margin-bottom: 56px; }
+section h2 { font-size: 2rem; margin: 0 0 22px; }
+ul { padding: 0; }
+ol { padding-left: 22px; line-height: 2; }
+
+/* ---------- HERO ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    padding: 56px;
+    color: #fff;
+    border-radius: 32px;
+    background:
+        radial-gradient(600px 380px at 100% 0%, rgba(56, 189, 248, 0.45), transparent 65%),
+        linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    box-shadow: 0 24px 60px rgba(37, 99, 235, 0.28);
+}
+.hero article { order: 1; }
+.hero figure { order: 2; margin: 0; }
+.hero article h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); color: #fff; margin-bottom: 16px; }
+.hero article p { color: #dbe7ff; font-size: 1.08rem; max-width: 50ch; }
+.hero article h3 { font-size: 0.95rem; margin: 26px 0 10px; color: #bcd2ff; }
+.hero img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px;
+    border: 4px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+figcaption { margin-top: 12px; color: #cfe0ff; font-size: 0.88rem; text-align: center; }
+
+.hero ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.hero li {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.hero-actions .link-button,
+.hero-actions button[type="submit"] {
+    margin-top: 0;
+    padding: 12px 22px;
+    line-height: 1.25;
+}
+.hero .link-button { background: #fff; color: var(--blue-dark); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+.hero .link-button:hover { background: var(--sky); }
+.hero .link-button.secondary { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.5); box-shadow: none; }
+.hero .link-button.secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* ---------- CTA BAND ---------- */
+aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 30px;
+    padding: 34px 40px;
+    margin-bottom: 56px;
+    color: #fff;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #0b1f4b, #1e3a8a);
+}
+aside h3 { margin: 0 0 6px; font-size: 1.55rem; color: #fff; }
+aside p { margin: 0; color: #c7d4ef; max-width: 50ch; }
+aside .link-button { background: var(--sun); color: var(--ink); box-shadow: none; }
+aside .link-button:hover { background: #ffd273; }
+
+/* ---------- BUTTONS ---------- */
+.link-button, .club-button, button {
+    display: inline-block;
+    font-family: var(--font);
+    font-size: 0.93rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2f6df0, #1d4ed8);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+    transition: box-shadow 0.15s, filter 0.15s;
+}
+.link-button:hover, .club-button:hover, button:hover { filter: brightness(1.08); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38); }
+button { margin-top: 22px; }
+
+.link-button.secondary, a[href*="edit-club"].club-button {
+    background: #fff;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    box-shadow: none;
+}
+.link-button.secondary:hover, a[href*="edit-club"].club-button:hover { background: var(--sky); box-shadow: none; filter: none; }
+.danger-button, a[href*="delete-club"].club-button { background: #fff; color: var(--danger); border: 1.5px solid #f0cdc9; box-shadow: none; }
+.danger-button:hover, a[href*="delete-club"].club-button:hover { background: var(--danger); color: #fff; box-shadow: none; filter: none; }
+.danger-button { background: var(--danger); color: #fff; border: none; }
+
+/* ---------- TABLES ---------- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(11, 31, 75, 0.05);
+}
+th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--sky); color: var(--blue-dark); font-size: 0.85rem; }
+tr:last-child td { border-bottom: none; }
+td a { color: var(--blue-dark); font-weight: 700; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+td form { display: inline; }
+td form button {
+    margin: 0 0 0 12px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--danger);
+    border: 1.5px solid #f0cdc9;
+    box-shadow: none;
+}
+td form button:hover { background: var(--danger); color: #fff; box-shadow: none; filter: none; }
+
+/* ---------- CLUB CARDS ---------- */
+.club-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.club-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    box-shadow: 0 10px 30px rgba(11, 31, 75, 0.06);
+}
+.card-media { position: relative; }
+.club-card img { width: 100%; height: 230px; object-fit: cover; display: block; }
+.badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 5px 13px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+}
+.club-card h3 { font-size: 1.45rem; margin: 22px 26px 6px; }
+.club-card p { color: var(--muted); margin: 0 26px 20px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding: 0 26px 26px; }
+.card-actions .club-button { margin: 0; }
+
+/* ---------- FORMS ---------- */
+.form-section {
+    max-width: 640px;
+    margin: 0 auto 56px;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(11, 31, 75, 0.09);
+}
+.form-section h2 { text-align: left; font-size: 1.9rem; }
+.form-section > p { color: var(--muted); }
+
+form { display: flex; flex-direction: column; }
+form br { display: none; }
+label { margin: 18px 0 6px; font-weight: 700; font-size: 0.9rem; }
+.form-label { margin: 18px 0 4px; font-weight: 700; font-size: 0.9rem; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+}
+input:focus, select:focus, textarea:focus { outline: none; background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px var(--sky); }
+textarea { resize: vertical; }
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--sky);
+    color: var(--blue-dark);
+    font-weight: 700;
+    cursor: pointer;
+}
+.option { display: inline-flex; align-items: center; margin-right: 22px; font-weight: 500; }
+.option input, .checkbox input { width: auto; margin-right: 8px; margin-bottom: 0; accent-color: var(--blue); }
+.checkbox { display: flex; align-items: center; font-weight: 500; }
+form button[type="submit"] { align-self: flex-start; padding: 14px 28px; }
+.form-section form > button[type="submit"] { margin-top: 26px; }
+
+/* ---------- MESSAGES ---------- */
+.message, #message {
+    padding: 13px 18px;
+    margin: 0 0 20px;
+    font-weight: 500;
+    color: var(--blue-dark);
+    background: var(--sky);
+    border: 1px solid #c9dafc;
+    border-radius: 14px;
+}
+.message.error { background: #fdeceb; color: var(--danger); border-color: #f5cfcc; }
+.message.success { background: #e8f7ee; color: #166534; border-color: #bbf7d0; }
+.error, .errorlist { color: var(--danger); font-size: 0.88rem; font-weight: 600; margin: 6px 0 0; list-style: none; padding: 0; }
+.registration-message { font-size: 0.85rem; font-weight: 600; margin: 6px 0 0; }
+#counter { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- FOOTER ---------- */
+footer { text-align: center; padding: 10px 20px 40px; color: var(--muted); font-size: 0.88rem; }
+footer::after { content: "\00A9  2026 Club Membership & Activity System"; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+    header { position: static; flex-direction: column; align-items: flex-start; }
+    .hero { grid-template-columns: 1fr; padding: 32px 24px; gap: 30px; border-radius: 26px; }
+    .hero img { height: 250px; }
+    .club-grid { grid-template-columns: 1fr; }
+    .form-section { padding: 28px 20px; }
+    aside { padding: 28px 24px; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ---------- MEMBERSHIP ACTION BUTTONS ---------- */
+
+.membership-action-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.membership-action-form button.approve-btn,
+.membership-action-form button.reject-btn {
+    display: block;
+    width: 90px;
+    margin: 0;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    box-shadow: none;
+}
+
+/* APPROVE BUTTON */
+.membership-action-form button.approve-btn {
+    background: white;
+    color: #198754;
+    border: 1px solid #198754;
+}
+
+.membership-action-form button.approve-btn:hover {
+    background: #198754;
+    color: white;
+    box-shadow: none;
+    filter: none;
+}
+
+/* REJECT BUTTON */
+.membership-action-form button.reject-btn {
+    background: white;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.membership-action-form button.reject-btn:hover {
+    background: #dc3545;
+    color: white;
+    box-shadow: none;
+    filter: none;
+}

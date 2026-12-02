@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Club</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Membership & Activity System" %}
+
+    <main>
+        <section class="form-section">
+            <h2>{% if club %}Update Club{% else %}Add New Club{% endif %}</h2>
+
+            {% include 'clubmembership/_messages.html' %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="hero-actions">
+                    <button type="submit">{% if club %}Update Club{% else %}Add Club{% endif %}</button>
+                    <a href="{% url 'clubs' %}" class="link-button secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

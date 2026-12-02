@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Membership & Activity System" %}
+
+    <main>
+        <section class="form-section">
+            <h2>Create an Account</h2>
+
+            {% include 'clubmembership/_messages.html' %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="id_first_name">First Name:</label>
+                <input type="text" name="first_name" id="id_first_name" placeholder="Enter first name" required>
+
+                <label for="id_last_name">Last Name:</label>
+                <input type="text" name="last_name" id="id_last_name" placeholder="Enter last name" required>
+
+                <label for="id_username">Username:</label>
+                <input type="text" name="username" id="id_username" placeholder="Enter username" required>
+
+                <label for="id_email">Email:</label>
+                <input type="email" name="email" id="id_email" placeholder="Enter email" required>
+
+                <label for="id_password">Password:</label>
+                <input type="password" name="password" id="id_password" placeholder="Enter password" required>
+
+                <label for="id_confirm_password">Confirm Password:</label>
+                <input type="password" name="confirm_password" id="id_confirm_password" placeholder="Confirm password" required>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Login here</a>
+            </p>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>

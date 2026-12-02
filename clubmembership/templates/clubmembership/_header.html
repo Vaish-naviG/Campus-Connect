@@ -1,0 +1,30 @@
+<header>
+    <h1>{{ header_title|default:"Club Membership & Activity System" }}</h1>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'clubs' %}">Clubs &amp; Activities</a>
+        <a href="{% url 'membership' %}">Membership</a>
+        <a href="{% url 'announcements' %}">Announcements</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'documents' %}">Documents</a>
+            <a href="{% url 'profile' %}">Profile</a>
+            {% if is_admin %}
+                <a href="{% url 'all_activity_registrations' %}">Registrations</a>
+            {% endif %}
+
+            <span>Welcome, {{ user.username }}</span>
+            <span>{% if is_admin %}Admin{% else %}Student{% endif %}</span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'signup' %}">Sign Up</a>
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+</header>

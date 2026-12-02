@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Documents</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    {% include 'clubmembership/_header.html' with header_title="Club Documents" %}
+
+    <main>
+        {% include 'clubmembership/_messages.html' %}
+
+        {% if is_admin %}
+            <section class="form-section">
+                <h2>Upload New Document</h2>
+
+                <form method="POST" action="{% url 'upload_document' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                    <p>Allowed formats: PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, JPG, JPEG, PNG. Max size: 10 MB.</p>
+
+                    <button type="submit">Upload Document</button>
+                </form>
+            </section>
+        {% endif %}
+
+        <section>
+            <h2>Uploaded Documents</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document Title</th>
+                        <th>Uploaded By</th>
+                        <th>Upload Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for document in documents %}
+                        <tr>
+                            <td>{{ document.title }}</td>
+                            <td>{{ document.uploaded_by.username }}</td>
+                            <td>{{ document.uploaded_at|date:"d-m-Y" }}</td>
+                            <td>
+                                <a href="{% url 'download_document' document.id %}">Download</a>
+
+                                {% if is_admin %}
+                                    <form method="POST" action="{% url 'delete_document' document.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit">Delete</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No documents uploaded yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer></footer>
+
+</body>
+
+</html>
