@@ -1,19 +1,9 @@
-# Python
 __pycache__/
 *.py[cod]
-
-# Virtual environments
 venv/
 .venv/
-
-# Django
-*.log
-
-# Sensitive project files
-db.sqlite3
-media/
 .env
-
-# IDE
+.env.*
 .vscode/
 .idea/
+*.log
