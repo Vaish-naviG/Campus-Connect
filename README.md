@@ -89,3 +89,4 @@ manage.py            Django management utility
 - This is a learning project. `DEBUG = True` is intended for local development only.
 
 Developed as a Web Technology lab project.
+Version control: Git and GitHub, using feature branches.
