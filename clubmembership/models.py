@@ -155,7 +155,7 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     image = models.ImageField(
     upload_to='profile_images/',
-    default='profile_images/default.png',
+    default='media/profile_images/default_qewkcj',
     storage=MediaCloudinaryStorage()
     )
 
