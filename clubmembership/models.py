@@ -3,7 +3,7 @@ from django.db import models
 from django.conf import settings
 from django.db.models import Q
 from django.contrib.auth.models import User
-
+from cloudinary_storage.storage import MediaCloudinaryStorage, RawMediaCloudinaryStorage
 # 1. CLUB MODEL
 class Club(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -19,7 +19,10 @@ class Club(models.Model):
 class Document(models.Model):
     title = models.CharField(max_length=100)
 
-    file = models.FileField(upload_to='documents/')
+    file = models.FileField(
+    upload_to='documents/',
+    storage=RawMediaCloudinaryStorage()
+    )
 
     uploaded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -150,7 +153,11 @@ class Announcement(models.Model):
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    image = models.ImageField(upload_to='profile_images/', default='profile_images/default.png')
+    image = models.ImageField(
+    upload_to='profile_images/',
+    default='profile_images/default.png',
+    storage=MediaCloudinaryStorage()
+    )
 
     def __str__(self):
         return self.user.username
