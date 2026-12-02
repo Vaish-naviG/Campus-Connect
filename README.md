@@ -69,7 +69,7 @@ manage.py            Django management utility
    export DJANGO_SECRET_KEY="any-long-random-string"   # macOS / Linux
    ```
 
-5. **Set up the database** (skip `migrate` if you use the included `db.sqlite3`)
+5. **Set up the database** 
    ```bash
    python manage.py migrate
    python manage.py createsuperuser
