@@ -79,7 +79,7 @@ def membership(request):
                     existing.save()
                     messages.success(request, 'Your new membership request has been submitted successfully!')
             else:
-                # First-time request (this part was missing)
+                # First-time request (create a new pending membership)
                 Membership.objects.create(
                     student=request.user,
                     club=club,
@@ -89,7 +89,7 @@ def membership(request):
                 )
                 messages.success(request, 'Your membership request has been submitted successfully!')
 
-            return redirect('membership')   # this line was missing too
+            return redirect('membership')  
     else:
         form = MembershipForm(initial=initial_data)
 
