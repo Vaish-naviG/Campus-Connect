@@ -454,17 +454,21 @@ def upload_document(request):
     )
 
 
+
 # DOWNLOAD DOCUMENT
 @login_required
 def download_document(request, document_id):
     document = get_object_or_404(Document, id=document_id)
-    if not document.file or not document.file.storage.exists(document.file.name):
-        raise Http404('Document file not found.')
-    return FileResponse(
-        document.file.open('rb'),
-        as_attachment=True,
-        filename=os.path.basename(document.file.name),
-    )
+
+    if not document.file:
+        raise Http404("Document file not found.")
+
+    try:
+        file_url = document.file.url
+    except Exception:
+        raise Http404("Unable to access the document.")
+
+    return redirect(file_url)
 
 
 # DELETE DOCUMENT

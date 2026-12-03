@@ -1,0 +1,864 @@
+[
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Student",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Admin",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$YR6EJ3H3SnwoNnlUBrGfQD$jpObuhp7718dU8bVm8TyAWdY9NoGIYxVTWewMcdiosc=",
+    "last_login": "2026-12-02T03:31:21.491Z",
+    "is_superuser": false,
+    "username": "Vaish",
+    "first_name": "Vaish",
+    "last_name": "G",
+    "email": "Vaish@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-09T13:40:33.948Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$IS3B70kr8sqZQIFoeHCGaR$yAJMv5W7XpKTrrfopvWebahbqIcz/TjUc6TucUvRnbE=",
+    "last_login": "2026-12-02T02:27:37.900Z",
+    "is_superuser": false,
+    "username": "Student01",
+    "first_name": "Student",
+    "last_name": "One",
+    "email": "student01@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-09T13:43:54.149Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$yk0lX8BuEQ6mXfvnqum5W4$xPmneHyF4Vrm03tddLLCaxpb/x75YHh9x/1IMqSWwRk=",
+    "last_login": "2026-12-02T10:10:13.699Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "Admin",
+    "last_name": "User",
+    "email": "admin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-09T13:53:50.458Z",
+    "groups": [
+      [
+        "Admin"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$ADzlBIqP0L8DuDSyIO0euE$aHXobv/Y6pBnxelges5HSWDgfKPC8WVaIHjEIERW4ag=",
+    "last_login": "2026-12-02T02:37:11.222Z",
+    "is_superuser": false,
+    "username": "Student02",
+    "first_name": "Student",
+    "last_name": "Two",
+    "email": "student02@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-09T14:17:50.197Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$AmUcMyEtHuFHLMvFajXoFh$Y2fblVLKXwyOb8xCUPmj10D94vdmovuotnhPp5o2L2Y=",
+    "last_login": "2026-12-01T16:38:07.368Z",
+    "is_superuser": false,
+    "username": "Student03",
+    "first_name": "Student",
+    "last_name": "Three",
+    "email": "student03@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-09T14:46:06.779Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$4OC5vesM0rzoqGTM2fCa8t$DHblKNQNgIEeuIfNz+hfDjaJ1A2eR0NyM5ZZVcLp5E8=",
+    "last_login": "2026-12-01T07:04:40.982Z",
+    "is_superuser": false,
+    "username": "Sri",
+    "first_name": "Sri",
+    "last_name": "Divya",
+    "email": "sri@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-29T14:37:06.156Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$oII25yAuq43McyPUdAvNdf$ma+NgV4m8E6lGY3CBmsnsodXQUDEfPCA2zQ6/U3eI6I=",
+    "last_login": "2026-12-02T03:00:00.212Z",
+    "is_superuser": false,
+    "username": "Student04",
+    "first_name": "Student",
+    "last_name": "Four",
+    "email": "student04@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-01T16:22:40.060Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$3gY7CHzWmp7P6tbg1EcOr8$2dnIvWVeaYdd890cn4ir+rBkzU9v7O5yec61YJ1A3SI=",
+    "last_login": "2026-12-02T08:51:43.974Z",
+    "is_superuser": false,
+    "username": "Student05",
+    "first_name": "Student",
+    "last_name": "five",
+    "email": "student05@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-02T08:50:14.500Z",
+    "groups": [
+      [
+        "Student"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "1lxppllt1oi5fsbodln8mpanfa0pyj7u",
+  "fields": {
+    "session_data": ".eJxVj0EOwiAQRa9iWNtmgEItS_eegQxlsKiFpFQ3xrtLjQvdvv__m8yTWbyvk70XWmz0zDDJ9r_M4XiltAX-gumc2zGndYmu3SrtNy3tKXu6Hb_dP8GEZaprQCXCQAMGKRFdcFIrkrwj4AdBQWMvBvKKFLphBH0IPfhe9KoLwB12uko3XcKZqg39HFNFt3yOya7xA0E0XDQChN5xZTowfPvF1_su4-LtI5a4Fmbg9QbFWU7J:1xYhHx:UlpyOw-BkSrV23EbjDmrI-zM-buN8J9cVvmlj7ZNqBU",
+    "expire_date": "2026-12-16T10:10:13.735Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "3su3qibwi1p7ietbhv38jbjqorfhl6iw",
+  "fields": {
+    "session_data": "e30:1xYFuG:yjyu5OiaRWbu8lpNhVVYWsiLX56s1KAdTK_5JdpxwrM",
+    "expire_date": "2026-12-15T04:55:56.519Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "an37jdl8tp03ip8nh4z3za368lwv2txb",
+  "fields": {
+    "session_data": ".eJxVjc0OgjAQBl_F9Cxk-0MRjt59hmbbbaAKbULBi_HdLYaDXuebnX0xg9s6mi37xQRiPZPs_MssuoeP-0B3jEOqXYrrEmy9K_Wx5vqWyE_Xw_0LjJjHcu1aKakBr4UUHUlAiRa49lwr3RBi03h7wRYstFwBEGogJ4uuPbaqcyW65yLOvtSQ5hALmtIQolnDFwKvuKgECH3iule8V11RqPy3CRcyz5DDmlkP7w9kmE4h:1xYQvN:2gay73i3iQitXoFKWMQyslva4usyljWLHrX4S93XLGI",
+    "expire_date": "2026-12-15T16:41:49.750Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "cg1ga3saruetlo9b70kx908nvfwyezj7",
+  "fields": {
+    "session_data": ".eJxVjEsOAiEQBe_C2hCQTzMu3c8ZSDcNMmogmc_KeHedZBa6fVX1XiLitta4LXmOE4uLMOL0uxGmR2474Du2W5ept3WeSO6KPOgix875eT3cv4OKS_3WVjtMvlilISgs50yeicikYI1OzDyAcZSMAwg-KDUYBM22qCHkDAzi_QHoNzfb:1xSxgH:TaWmyRCWC3T8Pl6ouB5mH_pF4izL2J2g1ilfy6mOHHY",
+    "expire_date": "2026-11-30T14:27:37.946Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "frpev2ovxf7xeszmsqufr31bbqcyv4rt",
+  "fields": {
+    "session_data": ".eJxVjUEOgyAQRa_SsK5mAMHqsvuegQwMUVqFRLSbpncvNi7a7ftv3ryYwW0dzZb9YgKxnkl2_mUW3cPHfaA7xiHVLsV1CbbelfpYc31L5Kfr4f4FRsxjuXatlKTAayFFRxJQogWuPdeNVoSolLcXbMFCyxsAQg3kZNG1x7bpXInuuYizLzWkOcSCpjSEaNbwhSAqLioBQp940wvdK1EUKv9twoXMM-SwZtbD-wNkRU4d:1xYg8y:BrgJarC1R4tztL090GdlBRmsHhbrxGo8z3nXg8BCm24",
+    "expire_date": "2026-12-16T08:56:52.039Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "peco2wv4snpxhurix0xv05dquxlse1j8",
+  "fields": {
+    "session_data": ".eJxVjUEOwiAQRa9iWGszDC1ol-49AxkY0qIVktK6Md5dalzo9v03b57C0rqMdi1htpFFL5TY_zJH_hbSNvCV0pAbn9MyR9dsSvNdS3PJHKbz1_0LjFTGeu2NUtxB0KjwxApIkQOpg9St7pio64I7kgEHRrYATBrYq6rrQKY9-RrdconuodaI7zFVNOUhJrvEDwR5kHhAQL0D7BF7MFXh-t9lmtk-YolLET2-3mNUThc:1xYDrS:BvecYOjZXZO5j2D8zassyAlSSZ4croaI9p1np1l6zlE",
+    "expire_date": "2026-12-15T02:44:54.423Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "pfnl9rmvsd0h98mhn5ezjcirgc6qp2v2",
+  "fields": {
+    "session_data": ".eJxVjUEOgyAQRa_SsK5mAIXqsvuegQwMUVqFRLSbpncvNi7a7ftv3ryYwW0dzZb9YgKxnkl2_mUW3cPHfaA7xiHVLsV1CbbelfpYc31L5Kfr4f4FRsxjuXZaSmrBKyFFRxJQogWuPFeNagmxbb29oAYLmjcAhArIyaIrj7rpXInuuYizLzWkOcSCpjSEaNbwhcArLioBQp1A9xx6UEWh8t8mXMg8Qw5rZj28P2N8ThY:1xYI06:3FsIi5FGT0I1GFg_pS0YOXv3OGVrEYihwZoJkRO1BGk",
+    "expire_date": "2026-12-15T07:10:06.733Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "xr2ljsel4kgjsgivdosjdjr2wums5gy2",
+  "fields": {
+    "session_data": ".eJxVjc0OwiAQBl_FcNZmYSmtPXr3GcjCkhZ_ICmtF-O7S40Hvc43O_sUltZlsmsJs40sBoFi_8sc-WtI28AXSmNufE7LHF2zKc13Lc05c7idvu5fYKIy1WvfIXILwShUR0YgJAfSBGm0aZmobYPrqQMHndQATAbYY9VNoE4ffY1uuUT3UGvE95gquuUxJrvED1R4kPKgQJmdxEH3A-qqcP3vMs1sH7HEpYhBqtcbsvZOVQ:1xXfkQ:Q8y5VuCMZHf56FQq8Fl5N8Pi3YdM5MavPKARidOrlGA",
+    "expire_date": "2026-12-13T14:19:22.738Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "xsdoz316j9fd7h6kse1301pfax86lsss",
+  "fields": {
+    "session_data": ".eJxVjsFuwyAQRH8l4hxbeI2J8bH3nvIBaPEuMYkDksG5VP334iqH9jpv5mm-hMW9LHbPvNlAYhJKnP9mDucHxwPQHeMttXOKZQuuPSrtm-b2MxGvH-_uP8GCeanrC2ut-wGcGdFozY698b3scJQw02X24MmwAUIlAZTXyvnRKQOjY2YYqvTQRXxytV3LThyLhBqv6RaiLeEXwNB0XQMS9En2E-hpOJZUP7iEG9lXyKFkMcnvHwL_UDQ:1xW3ep:rkejn3PBsylSjFN32TwG21oil7d-yf4H0prglpyYTKg",
+    "expire_date": "2026-12-09T03:26:55.197Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "xwd82zuja3r3riwj2ijapyumubrd26hl",
+  "fields": {
+    "session_data": ".eJxVjUEOgyAQRa_SsK5mAMXKsvuegQwMUVqFRLSbpncvNi7a7ftv3ryYwW0dzZb9YgIxzSQ7_zKL7uHjPtAd45Bql-K6BFvvSn2sub4l8tP1cP8CI-axXLtOSmrBKyFFTxJQogWuPFeNagmxbb29YAcWOt4AECogJ4uuPHZN70p0z0WcfakhzSEWNKUhRLOGLwRecVEJEOokpOZcgygKlf824ULmGXJYM9P8_QFi_04S:1xYRqn:5C2hFUO-i8f6Lqk1GB7bof4PEZkI2VHTyOEnPaW99JA",
+    "expire_date": "2026-12-15T17:41:09.011Z"
+  }
+},
+{
+  "model": "clubmembership.club",
+  "pk": 1,
+  "fields": {
+    "name": "Coding Club",
+    "category": "Technology",
+    "description": "Programming and coding activities",
+    "image": "images/coding.png"
+  }
+},
+{
+  "model": "clubmembership.club",
+  "pk": 2,
+  "fields": {
+    "name": "Photography Club",
+    "category": "Arts",
+    "description": "Photography and photo walks",
+    "image": "images/photography.png"
+  }
+},
+{
+  "model": "clubmembership.club",
+  "pk": 3,
+  "fields": {
+    "name": "Music Club",
+    "category": "Music",
+    "description": "Singing and musical activities",
+    "image": "images/music.png"
+  }
+},
+{
+  "model": "clubmembership.club",
+  "pk": 4,
+  "fields": {
+    "name": "Debate Club",
+    "category": "Communication",
+    "description": "Debates and public speaking",
+    "image": "images/debate.png"
+  }
+},
+{
+  "model": "clubmembership.document",
+  "pk": 2,
+  "fields": {
+    "title": "Coding Club Poster ",
+    "file": "documents/Screenshot_2026-11-12_164936.png",
+    "uploaded_by": [
+      "admin"
+    ],
+    "uploaded_at": "2026-11-16T14:28:35.114Z"
+  }
+},
+{
+  "model": "clubmembership.document",
+  "pk": 3,
+  "fields": {
+    "title": "Music Club",
+    "file": "documents/College_Music_Club__Feel_the_Beat.png",
+    "uploaded_by": [
+      "admin"
+    ],
+    "uploaded_at": "2026-11-23T05:47:13.495Z"
+  }
+},
+{
+  "model": "clubmembership.document",
+  "pk": 4,
+  "fields": {
+    "title": "Debate Poster",
+    "file": "documents/College_Debate_Competition_Poster.png",
+    "uploaded_by": [
+      "admin"
+    ],
+    "uploaded_at": "2026-11-23T06:37:33.133Z"
+  }
+},
+{
+  "model": "clubmembership.document",
+  "pk": 7,
+  "fields": {
+    "title": "Photography Event Schedule",
+    "file": "documents/Photography_schedule.docx",
+    "uploaded_by": [
+      "admin"
+    ],
+    "uploaded_at": "2026-12-01T02:35:36.374Z"
+  }
+},
+{
+  "model": "clubmembership.document",
+  "pk": 8,
+  "fields": {
+    "title": "Python Workshop Notes",
+    "file": "documents/python_workshop.docx",
+    "uploaded_by": [
+      "admin"
+    ],
+    "uploaded_at": "2026-12-01T02:37:38.943Z"
+  }
+},
+{
+  "model": "clubmembership.activity",
+  "pk": 1,
+  "fields": {
+    "club": 1,
+    "title": "Coding Workshop",
+    "description": "A practical workshop on programming.",
+    "date": "2026-12-06T15:07:00Z",
+    "venue": "Computer Lab",
+    "capacity": 30
+  }
+},
+{
+  "model": "clubmembership.activity",
+  "pk": 2,
+  "fields": {
+    "club": 2,
+    "title": "Photography Walk",
+    "description": "A photography walk around campus.",
+    "date": "2026-12-07T15:07:41.506Z",
+    "venue": "College Campus",
+    "capacity": 25
+  }
+},
+{
+  "model": "clubmembership.activity",
+  "pk": 3,
+  "fields": {
+    "club": 3,
+    "title": "Music Practice Session",
+    "description": "A group music practice session.",
+    "date": "2026-12-08T15:07:49.066Z",
+    "venue": "Music Room",
+    "capacity": 20
+  }
+},
+{
+  "model": "clubmembership.activity",
+  "pk": 4,
+  "fields": {
+    "club": 4,
+    "title": "Inter-College Debate",
+    "description": "An inter-college debating competition.",
+    "date": "2026-12-09T15:08:00Z",
+    "venue": "Seminar Hall",
+    "capacity": 50
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 1,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "club": 1,
+    "joined_at": "2026-11-29T16:06:09.899Z",
+    "status": "Approved",
+    "reason": "I am interested in programming and software development. I want to improve my coding skills, learn new technologies and participate in coding competitions and technical activities.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 2,
+  "fields": {
+    "student": [
+      "Vaish"
+    ],
+    "club": 1,
+    "joined_at": "2026-12-01T06:03:27.464Z",
+    "status": "Approved",
+    "reason": "hhj",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 3,
+  "fields": {
+    "student": [
+      "Vaish"
+    ],
+    "club": 2,
+    "joined_at": "2026-12-01T06:03:46.714Z",
+    "status": "Pending",
+    "reason": "fg",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 4,
+  "fields": {
+    "student": [
+      "Vaish"
+    ],
+    "club": 4,
+    "joined_at": "2026-12-02T03:30:53.390Z",
+    "status": "Rejected",
+    "reason": "m",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 5,
+  "fields": {
+    "student": [
+      "Student01"
+    ],
+    "club": 1,
+    "joined_at": "2026-12-01T06:04:41.694Z",
+    "status": "Rejected",
+    "reason": "gghh",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 6,
+  "fields": {
+    "student": [
+      "Student01"
+    ],
+    "club": 3,
+    "joined_at": "2026-12-01T06:04:53.389Z",
+    "status": "Approved",
+    "reason": "I enjoy listening to music and exploring different musical styles. I would like to develop my musical abilities, participate in performances and collaborate with other students who share similar interests.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 7,
+  "fields": {
+    "student": [
+      "Student02"
+    ],
+    "club": 2,
+    "joined_at": "2026-12-01T06:05:33.071Z",
+    "status": "Approved",
+    "reason": "I want to explore photography as a creative activity and learn how lighting, angles and composition can improve photographs. I would also like to participate in photography events and exhibitions.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 8,
+  "fields": {
+    "student": [
+      "Student02"
+    ],
+    "club": 4,
+    "joined_at": "2026-12-01T06:05:42.951Z",
+    "status": "Rejected",
+    "reason": "I want to become more confident while expressing my opinions. The Debate Club will help me improve my speaking skills, research different topics and learn to communicate effectively.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 9,
+  "fields": {
+    "student": [
+      "Student03"
+    ],
+    "club": 3,
+    "joined_at": "2026-12-01T06:06:13.090Z",
+    "status": "Pending",
+    "reason": "Music is one of my interests, and I would like to explore it beyond the classroom. I hope to learn new skills, take part in group performances and contribute to college cultural events.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 10,
+  "fields": {
+    "student": [
+      "Student03"
+    ],
+    "club": 4,
+    "joined_at": "2026-12-01T06:06:21.940Z",
+    "status": "Approved",
+    "reason": "I am interested in current affairs and discussions on social and technological issues. I want to develop my research, reasoning and presentation skills through debates and group discussions.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 11,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "club": 2,
+    "joined_at": "2026-12-01T06:06:59.776Z",
+    "status": "Pending",
+    "reason": "I enjoy capturing everyday experiences and creative moments. I would like to learn advanced photography techniques and improve my editing skills by participating in club activities.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 12,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "club": 3,
+    "joined_at": "2026-12-01T06:07:11.759Z",
+    "status": "Approved",
+    "reason": "I am passionate about music and interested in learning more about different genres and musical techniques. I would like to participate in college events and develop my skills through teamwork and practice.",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 13,
+  "fields": {
+    "student": [
+      "Vaish"
+    ],
+    "club": 3,
+    "joined_at": "2026-12-01T06:24:39.061Z",
+    "status": "Approved",
+    "reason": "ghh",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 14,
+  "fields": {
+    "student": [
+      "Student04"
+    ],
+    "club": 1,
+    "joined_at": "2026-12-01T16:27:26.079Z",
+    "status": "Approved",
+    "reason": "I want to contribute my skills in coding",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 15,
+  "fields": {
+    "student": [
+      "Student02"
+    ],
+    "club": 3,
+    "joined_at": "2026-12-02T02:35:37.206Z",
+    "status": "Approved",
+    "reason": "m,m",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 16,
+  "fields": {
+    "student": [
+      "Student02"
+    ],
+    "club": 1,
+    "joined_at": "2026-12-02T02:37:54.859Z",
+    "status": "Rejected",
+    "reason": "h",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 17,
+  "fields": {
+    "student": [
+      "Student05"
+    ],
+    "club": 1,
+    "joined_at": "2026-12-02T09:15:27.723Z",
+    "status": "Rejected",
+    "reason": "f",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.membership",
+  "pk": 18,
+  "fields": {
+    "student": [
+      "Student05"
+    ],
+    "club": 2,
+    "joined_at": "2026-12-02T08:55:31.273Z",
+    "status": "Approved",
+    "reason": "gg",
+    "agreed_to_rules": true
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 3,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "activity": 2,
+    "registered_at": "2026-11-29T15:23:28.990Z",
+    "status": "Registered"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 4,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "activity": 4,
+    "registered_at": "2026-11-29T15:25:08.250Z",
+    "status": "Registered"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 5,
+  "fields": {
+    "student": [
+      "Sri"
+    ],
+    "activity": 3,
+    "registered_at": "2026-11-29T15:40:39.968Z",
+    "status": "Registered"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 6,
+  "fields": {
+    "student": [
+      "Vaish"
+    ],
+    "activity": 1,
+    "registered_at": "2026-12-01T06:28:29.246Z",
+    "status": "Registered"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 10,
+  "fields": {
+    "student": [
+      "Student04"
+    ],
+    "activity": 1,
+    "registered_at": "2026-12-01T16:30:57.158Z",
+    "status": "Cancelled"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 11,
+  "fields": {
+    "student": [
+      "Student03"
+    ],
+    "activity": 4,
+    "registered_at": "2026-12-01T16:40:13.001Z",
+    "status": "Cancelled"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 12,
+  "fields": {
+    "student": [
+      "Student02"
+    ],
+    "activity": 2,
+    "registered_at": "2026-12-02T02:30:56.525Z",
+    "status": "Cancelled"
+  }
+},
+{
+  "model": "clubmembership.activityregistration",
+  "pk": 13,
+  "fields": {
+    "student": [
+      "Student05"
+    ],
+    "activity": 2,
+    "registered_at": "2026-12-02T08:57:27.040Z",
+    "status": "Registered"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 1,
+  "fields": {
+    "club": 1,
+    "title": "\tWorkshop Announcement",
+    "message": "A Python programming workshop will be conducted soon. Interested students can participate.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-11-29T16:30:31.709Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 2,
+  "fields": {
+    "club": 1,
+    "title": "Coding Competition",
+    "message": "The Coding Club is organizing a programming competition. Interested students can register and participate.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T02:39:10.909Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 3,
+  "fields": {
+    "club": 2,
+    "title": "Campus Photo Walk",
+    "message": "Join us for a photography walk around the campus and capture memorable moments.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T02:39:40.838Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 4,
+  "fields": {
+    "club": 2,
+    "title": "Photography Exhibition",
+    "message": "Students are invited to submit their best photographs for the upcoming exhibition.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T02:40:00.756Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 5,
+  "fields": {
+    "club": 3,
+    "title": "Singing Competition",
+    "message": "The Music Club is organizing a singing competition. Interested students are welcome to participate.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T02:40:19.511Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 6,
+  "fields": {
+    "club": 1,
+    "title": "Upcoming Coding Workshop",
+    "message": "All registered Coding Club members are informed that a coding workshop will be conducted soon.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T07:08:57.253Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 7,
+  "fields": {
+    "club": 4,
+    "title": "Unleash Your Voice û Join the Debate Club!",
+    "message": "Are you passionate about speaking up, challenging ideas, and refining your logical thinking? The Debate Club is opening membership for the new session!\r\n\r\nWhether you are a seasoned speaker or just looking to overcome public speaking hesitation, everyone is welcome. Gain confidence, improve your critical thinking, and represent our institution in upcoming competitions.",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-01T16:33:31.313Z"
+  }
+},
+{
+  "model": "clubmembership.announcement",
+  "pk": 8,
+  "fields": {
+    "club": 2,
+    "title": "gh",
+    "message": "jh",
+    "posted_by": [
+      "admin"
+    ],
+    "created_at": "2026-12-02T09:30:10.258Z"
+  }
+}
+]
