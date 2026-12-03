@@ -154,9 +154,9 @@ class Announcement(models.Model):
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     image = models.ImageField(
-    upload_to='profile_images/',
-    default='media/profile_images/default_qewkcj',
-    storage=MediaCloudinaryStorage()
+        upload_to='profile_images/',
+        default='default.png',
+        storage=MediaCloudinaryStorage()
     )
 
     def __str__(self):
