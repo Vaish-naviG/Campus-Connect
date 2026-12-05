@@ -199,8 +199,10 @@ UPDATE auth_user SET first_name='Student',last_name='Two' WHERE username='Studen
 UPDATE auth_user SET first_name='Student',last_name='Three' WHERE username='Student03';
 UPDATE auth_user SET first_name='Sri',last_name='Divya' WHERE username='Sri';
 
-SELECT username, first_name, last_name
+SELECT *
 FROM auth_user;
+
+
 UPDATE auth_user
 SET first_name = 'Admin',
     last_name = 'User'
@@ -208,3 +210,16 @@ WHERE username = 'admin';
 SELECT username, first_name, last_name
 FROM auth_user
 WHERE username = 'admin';
+
+UPDATE auth_user
+SET first_name ='Vaish',
+last_name='G'
+WHERE username='Vaish';
+select*from clubmembership_club;
+
+insert into clubmembership_club values(5,'Drama','Stage plays and street theatre','images/coding.png','Drama Club')
+
+DELETE FROM clubmembership_club
+WHERE name = 'Drama Club';
+
+delete from auth_user where username='faazi'

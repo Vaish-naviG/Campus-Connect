@@ -30,6 +30,13 @@ from .models import (
     Profile,
 )
 
+DEFAULT_PROFILE_IMAGE_NAME = 'default.png'
+
+DEFAULT_PROFILE_IMAGE_URL = "https://res.cloudinary.com/xwo6dwnv/image/upload/v1796307802/default.png"
+LEGACY_DEFAULT_IMAGE_NAMES = {
+    'media/profile_images/default_qewkcj',
+    'default.png',
+}
 
 # CHECK ADMIN ROLE
 def is_admin(user):
@@ -515,16 +522,21 @@ def dashboard(request):
 def profile(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
 
-    default_image_name = 'media/profile_images/default_qewkcj'
-    default_image_url = user_profile.image.storage.url(default_image_name)
+    image_name = user_profile.image.name if user_profile.image else ''
 
-    if (
-        user_profile.image
-        and user_profile.image.storage.exists(user_profile.image.name)
-    ):
+    if image_name in LEGACY_DEFAULT_IMAGE_NAMES or not image_name:
+        profile_image_url = DEFAULT_PROFILE_IMAGE_URL
+
+        # Correct old database image references
+        if image_name != DEFAULT_PROFILE_IMAGE_NAME:
+            user_profile.image = DEFAULT_PROFILE_IMAGE_NAME
+            user_profile.save(update_fields=['image'])
+
+    elif user_profile.image.storage.exists(image_name):
         profile_image_url = user_profile.image.url
+
     else:
-        profile_image_url = default_image_url
+        profile_image_url = DEFAULT_PROFILE_IMAGE_URL
 
     return render(
         request,
@@ -532,7 +544,7 @@ def profile(request):
         {
             'profile': user_profile,
             'profile_image_url': profile_image_url,
-            'default_image_url': default_image_url,
+            'default_image_url': DEFAULT_PROFILE_IMAGE_URL,
             'form': ProfileImageForm(),
             'is_admin': is_admin(request.user),
         },
@@ -545,40 +557,40 @@ def upload_profile_image(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
 
     old_image_name = user_profile.image.name if user_profile.image else None
-    default_image_name = 'media/profile_images/default_qewkcj'
 
     form = ProfileImageForm(request.POST, request.FILES, instance=user_profile)
 
     if form.is_valid():
-        if old_image_name and old_image_name != default_image_name:
+
+        if old_image_name and old_image_name not in LEGACY_DEFAULT_IMAGE_NAMES:
             user_profile.image.storage.delete(old_image_name)
 
         form.save()
         messages.success(request, 'Profile image updated successfully!')
+
     else:
         for error_list in form.errors.values():
             for err in error_list:
                 messages.error(request, err)
 
     return redirect('profile')
-
 # DELETE PROFILE IMAGE
 @login_required
 @require_POST
 def delete_profile_image(request):
     user_profile, _ = Profile.objects.get_or_create(user=request.user)
 
-    default_image_name = 'media/profile_images/default_qewkcj'
+    old_image_name = user_profile.image.name if user_profile.image else None
 
-    if user_profile.image and user_profile.image.name != default_image_name:
-        user_profile.image.storage.delete(user_profile.image.name)
+    if old_image_name and old_image_name not in LEGACY_DEFAULT_IMAGE_NAMES:
+        user_profile.image.storage.delete(old_image_name)
 
-    user_profile.image = default_image_name
+    user_profile.image = DEFAULT_PROFILE_IMAGE_NAME
     user_profile.save()
 
     messages.success(request, 'Profile image deleted successfully!')
-    return redirect('profile')
 
+    return redirect('profile')
 # ADMIN - VIEW ALL ACTIVITY REGISTRATIONS
 @login_required
 @user_passes_test(is_admin, login_url='home')
